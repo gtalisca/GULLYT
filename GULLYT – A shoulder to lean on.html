@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GULLYT – A shoulder to lean on</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#eff4f1; --surface:#ffffff; --ink:#1d2b27; --muted:#55645f; --line:#d2ddd8; --accent:#2b7a69; --on-accent:#ffffff; --soft:#dcebe5;
+  --display:'Fraunces',Georgia,'Times New Roman',serif;
+  --body:'Nunito Sans','Helvetica Neue',Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#101a17;--surface:#18262f;--ink:#e8f1ed;--muted:#a3b6af;--line:#2a3d37;--accent:#6fd0b8;--on-accent:#0d1a16;--soft:#1b2e28;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#101a17;--surface:#18262f;--ink:#e8f1ed;--muted:#a3b6af;--line:#2a3d37;--accent:#6fd0b8;--on-accent:#0d1a16;--soft:#1b2e28;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.7 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+header{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0}
+.logo{font:700 1.4rem var(--display);text-decoration:none;letter-spacing:.02em}
+nav a{margin-left:1.25rem;text-decoration:none;color:var(--muted);font-weight:600}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:600;padding:.9rem 1.5rem;border-radius:99px;text-decoration:none;border:0;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.hero{padding:4rem 0 4.5rem}
+.status{display:inline-block;background:var(--soft);padding:.4rem 1rem;border-radius:99px;font-size:.95rem;font-weight:600}
+h1{font:500 clamp(2.5rem,7.5vw,5rem)/1.05 var(--display);letter-spacing:-.02em;margin:1.5rem 0 1.25rem;max-width:15ch}
+.lead{font-size:1.3rem;color:var(--muted);max-width:36rem;margin:0 0 2rem}
+.cta{display:flex;gap:.75rem;flex-wrap:wrap}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+h2{font:500 clamp(1.8rem,4vw,2.6rem)/1.15 var(--display);margin:0 0 1.5rem}
+h3{font:700 1.3rem var(--display);margin:0 0 .5rem}
+.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:1.25rem;padding:1.6rem}
+.card p{margin:0;color:var(--muted)}
+.price{margin-top:1rem!important;color:var(--ink)!important;font-weight:600}
+.topics{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.6rem}
+.topics li{background:var(--soft);padding:.5rem 1.1rem;border-radius:99px;font-weight:600}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:1.1rem;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.5rem 1fr;gap:1rem}
+.steps li::before{content:counter(s);font:700 1.6rem var(--display);color:var(--accent)}
+.steps b{display:block;font-family:var(--display);font-size:1.15rem}
+.steps span{color:var(--muted)}
+.note{background:var(--soft);border-radius:1.25rem;padding:1.25rem 1.5rem;max-width:40rem}
+.note p{margin:0}
+form{display:grid;gap:1rem;max-width:34rem}
+label{display:grid;gap:.35rem;font-weight:600}
+input,textarea,select{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:.8rem;padding:.8rem 1rem;width:100%}
+textarea{min-height:8rem;resize:vertical}
+.pay{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));align-items:start}
+.num{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;margin:.75rem 0 0}
+.num b{font:700 1.6rem var(--display);letter-spacing:.03em}
+.pay ol{margin:0;padding-left:1.2rem;color:var(--muted)}
+.pay li{margin-bottom:.5rem}
+footer{padding:2rem 0 3rem;color:var(--muted);border-top:1px solid var(--line);font-size:.95rem}
+@media (max-width:520px){nav a:not(:last-child){display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#top">GULLYT</a>
+    <nav><a href="#help">How I help</a><a href="#topics">Who I help</a><a href="#process">Process</a><a href="#pay">Pay</a><a href="#contact">Hire me</a></nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <span class="status">A shoulder to lean on, available now</span>
+      <h1>You don’t have to carry it alone.</h1>
+      <p class="lead">I’m GULLYT, a shoulder to lean on when life feels heavy. I offer a calm, private space where you can say what’s on your mind. I listen without judging and help you feel lighter, one conversation at a time.</p>
+      <div class="cta">
+        <a class="btn" href="#contact">Lean on me: hire me</a>
+        <a class="btn ghost" href="#help">How I help</a>
+      </div>
+    </div>
+
+    <section id="help">
+      <h2>Ways we can talk</h2>
+      <div class="grid">
+        <div class="card"><h3>Quick check-in</h3><p>A short 20-minute chat when you need to get something off your chest today.</p><p class="price">$5</p></div>
+        <div class="card"><h3>Full session</h3><p>An hour of undivided attention by call or chat to work through what you’re feeling.</p><p class="price">$15</p></div>
+        <div class="card"><h3>Deep session</h3><p>A longer one-on-one session for the heavier things, with no rush to wrap up.</p><p class="price">$40</p></div>
+      </div>
+    </section>
+
+    <section id="topics">
+      <h2>What I can help you with</h2>
+      <ul class="topics">
+        <li>Stress and pressure</li><li>Anxiety and overthinking</li><li>Heartbreak</li><li>Loneliness</li><li>Grief and loss</li><li>Work or school burnout</li><li>Family and relationship worries</li><li>Feeling low</li>
+      </ul>
+    </section>
+
+    <section id="process">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><div><b>Send me a message</b><span>Share as much or as little as you like. I reply within a day.</span></div></li>
+        <li><div><b>We pick a time</b><span>Choose a call or chat at a time that suits you.</span></div></li>
+        <li><div><b>We talk, in private</b><span>Everything you tell me stays between us.</span></div></li>
+        <li><div><b>You decide what’s next</b><span>One session is fine. Come back whenever you need.</span></div></li>
+      </ol>
+    </section>
+
+    <section>
+      <div class="note"><p>I offer emotional support and a listening ear. I’m not a doctor or a licensed therapist, and I can’t replace professional care. If you are in danger or thinking of harming yourself, please contact your local emergency number or a crisis line right away.</p></div>
+    </section>
+
+    <section id="pay">
+      <h2>Pay with M-Pesa</h2>
+      <div class="pay">
+        <div class="card"><h3>Send payment to</h3><p>M-Pesa number (name on account: Obed)</p><div class="num"><b id="mp">0140164886</b><button class="btn ghost" type="button" id="cp">Copy number</button></div></div>
+        <ol>
+          <li>Open M-Pesa and choose Send Money.</li>
+          <li>Enter the number, then the amount for your session in Kenya shillings at today’s rate.</li>
+          <li>Fill in the form below with your M-Pesa confirmation code so I can confirm your booking.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Ready to talk? Send me a message.</h2>
+      <form id="f">
+        <label>Your name<input name="name" required autocomplete="name"></label>
+        <label>Your email<input name="email" type="email" required autocomplete="email"></label>
+        <label>What would you like?
+          <select name="type"><option>Quick check-in</option><option>Full session</option><option>Deep session</option><option>Not sure yet</option></select>
+        </label>
+        <label>M-Pesa confirmation code (after you pay)<input name="mpesa" autocomplete="off"></label>
+        <label>What’s on your mind? (optional)<textarea name="msg"></textarea></label>
+        <button class="btn" type="submit">Send message</button>
+        <p id="note" role="status" style="margin:0;color:var(--muted)"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>© GULLYT. You can also email me at <a href="mailto:gtalisca24@gmail.com">gtalisca24@gmail.com</a>.</footer>
+</div>
+<script>
+document.getElementById('cp').addEventListener('click',function(){var b=this,t=document.getElementById('mp').textContent;try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied'},function(){b.textContent='Select and copy the number'})}catch(x){b.textContent='Select and copy the number'}});
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=new FormData(e.target);
+  var body='Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\nI would like: '+d.get('type')+(d.get('mpesa')?'\nM-Pesa code: '+d.get('mpesa'):'')+'\n\n'+(d.get('msg')||'');
+  window.location.href='mailto:gtalisca24@gmail.com?subject='+encodeURIComponent('Support request from '+d.get('name'))+'&body='+encodeURIComponent(body);
+  document.getElementById('note').textContent='Opening your email app to send your message.';
+});
+</script>
+</body>
+</html>
